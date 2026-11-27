@@ -114,4 +114,18 @@ end Data_memory;
 ```
 
 ## Lessons
-TBA
+### Write protection of the data memory
+```vhdl
+DATAMEM_RW <= '1' when (OP3 = STORE) else '0';
+```
+`DATAMEM_RW` is driven to `'1'` only when the instruction is STORE and is
+forced to `'0'. The memory can therefore only be modified by an explicit STORE,
+which prevents accidental writes from other instructions.
+
+### LOAD: Why the data memory address comes from B2 and not B3
+The data memory has a synchronous read: it samples the address on a clock
+edge, and the data appears on its output one cycle later.
+
+If the address came from `B3`, the data would arrive when the LOAD is already
+in stage 4. `OP3` is no longer LOAD by then, so the loaded value is lost and
+each LOAD in a chain returns the previous value.

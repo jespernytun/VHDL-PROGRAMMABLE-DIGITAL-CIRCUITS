@@ -113,7 +113,14 @@ entity Data_memory is
 end Data_memory;
 ```
 
-## Lessons
+## Lessons and Difficulties
+### Hazards in our pipeline
+Early in testing, some results were not what we expected, even though the
+processor worked correctly. We had chained instructions that depended on
+earlier results, but an instruction takes several clock cycles to reach the
+register bank. The dependent instruction therefore read the old value. We
+fixed this by placing NOPs between dependent instructions.
+
 ### Write protection of the data memory
 ```vhdl
 DATAMEM_RW <= '1' when (OP3 = STORE) else '0';

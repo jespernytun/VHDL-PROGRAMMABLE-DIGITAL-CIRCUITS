@@ -121,8 +121,11 @@ We later implemented hazard handling process for the following situations:
    Solved by checking the destination registers for each stage in the pipeline to the source
    registers for the next instructions in the memory. In our case this was solved using many
    nested if statements, which is perchance... ... not optimal.
+   Instructions that use only one source register (NOT, COP, LOAD, STORE) have fewer situations in which hazards may occur.
+   These instructions can use the @A-register in the register bank as long as preceding instructions write to the @B-register.
+   We therefore implemented separate logic for these instructions. 
 
-The hazard handling process is executed in parallell to the pipeline and has the following architecture.
+The hazard handling process is executed in parallel to the pipeline and has the following architecture.
 ```vhdl
  hazard_check: process (OP1, OP2, OP3, OP4, A1, A2, A3, A4, INSTRMEM_O)
 ```

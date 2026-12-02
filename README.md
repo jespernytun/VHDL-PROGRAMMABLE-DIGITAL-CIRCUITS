@@ -121,6 +121,9 @@ earlier results, but an instruction takes several clock cycles to reach the
 register bank. The dependent instruction therefore read the old value. We
 fixed this by placing NOPs between dependent instructions.
 
+We later implemented hazard handling for the following situations:
+1) LOAD following a STORE creates a conflict in memory, we therefore add a NOP in between
+
 ### Write protection of the data memory
 ```vhdl
 DATAMEM_RW <= '1' when (OP3 = STORE) else '0';

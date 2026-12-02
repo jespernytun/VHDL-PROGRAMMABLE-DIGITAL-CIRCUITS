@@ -115,18 +115,17 @@ end Data_memory;
 
 ## Lessons and Difficulties
 ### Hazards in our pipeline
-Early in testing, some results were not what we expected, even though the
-processor worked correctly. We had chained instructions that depended on
-earlier results, but an instruction takes several clock cycles to reach the
-register bank. The dependent instruction therefore read the old value. We
-fixed this by placing NOPs between dependent instructions.
-
 We later implemented hazard handling process for the following situations:
 1) LOAD following a STORE creates a conflict in memory, we therefore add a NOP in between
 2) Operations that depends on the results of the preceding operations still in the pipeline.
    Solved by checking the destination registers for each stage in the pipeline to the source
    registers for the next instructions in the memory. In our case this was solved using many
    nested if statements, which is perchance... ... not optimal.
+
+The hazard handling process is executed in parallell to the pipeline and has the following architecture.
+```vhdl
+ hazard_check: process (OP1, OP2, OP3, OP4, A1, A2, A3, A4, INSTRMEM_O)
+```
 
 ### Write protection of the data memory
 ```vhdl

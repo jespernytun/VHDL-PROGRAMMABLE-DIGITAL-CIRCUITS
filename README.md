@@ -11,17 +11,17 @@ RISC Microprocessor with five pipeline stages made with VHDL. Consisting of a AL
 ## File Structure
 ```bash
 project/
-├── sim.sh                         GHDL compile
+├── sim.sh                             GHDL compile
 ├── TP/
 │   └── TP.srcs/
-│       ├── sources_1/new/         Design sources
-│       │   ├── Pipeline.vhd           Top level: 5-stage pipeline, hazard handling
-│       │   ├── ALU.vhd                ADD, SUB, MUL, AND, OR, XOR, NOT + flags N, O, C
-│       │   ├── Register_bank1.vhd     16 x 8-bit registers 
-│       │   ├── Data_memory.vhd        256 x 8-bit data memory
-│       │   ├── Instruction_memory.vhd 256 x 32-bit program memory (contains the test program)
-│       │   └── Memory_bank.vhd        empty stub (not used)
-│       ├── sim_1/new/             Testbenches
+│       ├── sources_1/new/             Design sources
+│       │   ├── Pipeline.vhd                    Top level: 5-stage pipeline, hazard handling
+│       │   ├── ALU.vhd                         ADD, SUB, MUL, AND, OR, XOR, NOT + flags N, O, C
+│       │   ├── Register_bank1.vhd              16 x 8-bit registers 
+│       │   ├── Data_memory.vhd                 256 x 8-bit data memory
+│       │   ├── Instruction_memory.vhd          256 x 32-bit program memory (contains the test program)
+│       │   └── Memory_bank.vhd                 empty stub (not used)
+│       ├── sim_1/new/                 Testbenches
 │       │   ├── Test_Pipeline.vhd               full processor
 │       │   ├── Test_ALU.vhd                    ALU
 │       │   ├── Test_Register_Bank.vhd          register bank

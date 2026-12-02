@@ -27,7 +27,6 @@ project/
 │       │   ├── Test_Register_Bank.vhd          register bank
 │       │   ├── Test_Data_memory.vhd            data memory
 │       │   └── Test_Instruction_memory.vhd     instruction memory
-│       └── constrs_1/new/         (Basys 3 only, see below)
 ```
 
 ## Instructions

@@ -8,6 +8,28 @@ Peder **Trones** <br>
 RISC Microprocessor with five pipeline stages made with VHDL. Consisting of a ALU, a register bank, and seperate data and instruction memory. Done as coursework as part of our 7th semester at INSA Toulouse. <br>
 ****
 
+## File Structure
+```bash
+project/
+├── sim.sh                         GHDL compile
+├── TP/
+│   └── TP.srcs/
+│       ├── sources_1/new/         Design sources
+│       │   ├── Pipeline.vhd           Top level: 5-stage pipeline, hazard handling
+│       │   ├── ALU.vhd                ADD, SUB, MUL, AND, OR, XOR, NOT + flags N, O, C
+│       │   ├── Register_bank1.vhd     16 x 8-bit registers 
+│       │   ├── Data_memory.vhd        256 x 8-bit data memory
+│       │   ├── Instruction_memory.vhd 256 x 32-bit program memory (contains the test program)
+│       │   └── Memory_bank.vhd        empty stub (not used)
+│       ├── sim_1/new/             Testbenches
+│       │   ├── Test_Pipeline.vhd               full processor
+│       │   ├── Test_ALU.vhd                    ALU
+│       │   ├── Test_Register_Bank.vhd          register bank
+│       │   ├── Test_Data_memory.vhd            data memory
+│       │   └── Test_Instruction_memory.vhd     instruction memory
+│       └── constrs_1/new/         (Basys 3 only, see below)
+```
+
 ## Instructions
 List of accessible operations in our Microprocessor
 | Operation | Code | Instruction format | Description |

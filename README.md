@@ -62,7 +62,7 @@ List of accessible operations in our Microprocessor
 ## Results
 The test program in `Instruction_memory.vhd` uses every instruction, including a call and return, and ends in a jump to itself. Verified in simulation.
 
-![Pipeline architecture](figures/pipeline.png)
+![Pipeline architecture](figures/Pipeline.png)
 
 The design has not been verified on FPGA.
 

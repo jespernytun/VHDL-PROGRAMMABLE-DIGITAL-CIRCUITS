@@ -60,12 +60,19 @@ List of accessible operations in our Microprocessor
 | Return | `0x10` | `BX` | `PC ← [R15]` |
 
 ## Results
+### Simulation
 The test program in `Instruction_memory.vhd` uses every instruction, including a call and return, and ends in a jump to itself. Verified in simulation.
 
 ![Pipeline simulation](figures/Pipeline.png)
 
-The design has not been verified on FPGA.
+### Synthesis
+### Critical path
+Estimated with openXC7: **116 MHz** (8.60 ns), from the OP3 register to the data memory.
 
+![Critical path report](figures/log.png)
+
+### Implementation
+The design has not been verified on FPGA.
 
 ## Lessons and Difficulties
 ### Hazards in our pipeline

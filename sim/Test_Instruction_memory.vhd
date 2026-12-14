@@ -16,21 +16,12 @@ end Test_Instruction_memory;
 architecture Behavioral of Test_Instruction_memory is
 
 -- Inputs
-
 signal ADDRESS : std_logic_vector(7 downto 0);
 signal CLK : std_logic := '0';
-signal O : std_logic_vector(7 downto 0);
-
-
-component Register_Bank 
-    Port ( ADDRESS : STD_LOGIC_VECTOR (7 downto 0);
-           CLK : STD_LOGIC;
-           O : STD_LOGIC_VECTOR (7 downto 0));
-    end component;   
-
+signal O : std_logic_vector(31 downto 0);
+  
     -- Clock period definition
     constant CLK_period : time := 10 ns;
-
 
 begin
 
@@ -55,22 +46,17 @@ begin
         
         ADDRESS <= "00000000";
         wait until rising_edge(CLK);
-
         wait for 50 ns;
                 
         
         ADDRESS <= "00000001";
         wait until rising_edge(CLK);
-        
         wait for 50 ns;
         
         ADDRESS <= "00001111";
         wait until rising_edge(CLK);
-    
         wait for 50 ns;      
                 
-        
      end process; 
-
 
 end Behavioral;

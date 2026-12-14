@@ -96,7 +96,7 @@ begin
     
     stim : process
     begin
-        RST <= '0';
+        RST <= '1';
         wait;
     end process;
 

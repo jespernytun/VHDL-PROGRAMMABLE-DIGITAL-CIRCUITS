@@ -2,7 +2,7 @@
 -- TP VHDL AND PROGRAMMABLE CIRCUITS
 -- Concept for a 5-stage microprocessor with pipelining
 --
--- Part: Pipeline.vdh
+-- Part: Pipeline.vhd
 --
 -- Authors: Jesper Nytun, Peder Trones
 -- INSA Toulouse

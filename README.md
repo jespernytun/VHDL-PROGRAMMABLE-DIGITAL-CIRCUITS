@@ -62,7 +62,7 @@ List of accessible operations in our Microprocessor
 ## Results
 The test program in `Instruction_memory.vhd` uses every instruction, including a call and return, and ends in a jump to itself. Verified in simulation.
 
-![Pipeline architecture](figures/Pipeline.png)
+![Pipeline simulation](figures/Pipeline.png)
 
 The design has not been verified on FPGA.
 
@@ -70,7 +70,7 @@ The design has not been verified on FPGA.
 ## Lessons and Difficulties
 ### Hazards in our pipeline
 We implemented a hazard handling process for the following situations:
-1) LOAD following a STORE creates a data hazard, we therefore add a NOP in between
+1) LOAD following a STORE creates a structural hazard, we therefore add a NOP in between
 2) Operations that depend on the results of the preceding operations still in the pipeline create a data hazard.
    Solved by checking the destination registers for each stage in the pipeline to the source
    registers for the next instructions in the memory.

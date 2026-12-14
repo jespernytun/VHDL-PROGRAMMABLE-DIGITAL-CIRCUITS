@@ -381,8 +381,16 @@ begin
     
     main: process(CLK)
     begin
-        if rising_edge(CLK) then
-        
+      if rising_edge(CLK) then
+        if RST = '0' then
+          INSTRMEM_ADDRESS <= X"00";
+          PC <= X"01";
+          OP1 <= X"00";
+          OP2 <= X"00";
+          OP3 <= X"00";
+          OP4 <= X"00";
+          REGBANK_W <= '0';
+        else
             -----------------------------------------------------
             -- Stage 1: (LI/DI)
             -----------------------------------------------------
@@ -468,7 +476,6 @@ begin
             REGBANK_DATA <= B4;
             
         end if;
-    
-    end process;
-
+      end if;
+  end process;
 end Behavioral;

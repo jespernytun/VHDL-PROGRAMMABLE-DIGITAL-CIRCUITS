@@ -71,14 +71,14 @@ begin
                 S_aux <= std_logic_vector(resize(not unsigned(A), 16));
                 
             when others =>
-                null;
+                S_aux <= (others => '0');
         end case;
         
     end process;
 
     S <= S_aux(7 downto 0);
         -- Flag conditions N=Negative, O=Overflow, C=Carry
-    N <= '1' when (Ctrl_ALU = X"03" and A < B) else '0';
+    N <= '1' when (Ctrl_ALU = X"03" and unsigned(A) < unsigned(B)) else '0';
     O <= '1' when (Ctrl_ALU = X"02" and S_aux(15 downto 8) /= "00000000") else '0';
     C <= S_aux(8) when (Ctrl_ALU = X"01") else '0';
 end Behavioral;

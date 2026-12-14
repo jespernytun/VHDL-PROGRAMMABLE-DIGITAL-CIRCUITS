@@ -11,12 +11,8 @@ use IEEE.STD_LOGIC_1164.ALL;
 --library UNISIM;
 --use UNISIM.VComponents.all;
 
-entity Test_Pipeline is
-           
+entity Test_Pipeline is           
 end Test_Pipeline;
-
-    
-
 
 architecture Behavioral of Test_Pipeline is
 
@@ -98,12 +94,10 @@ begin
         wait for CLK_period/2;
     end process;
     
-    
     stim : process
     begin
-        RST <= '1';
+        RST <= '0';
         wait;
     end process;
-
 
 end Behavioral;

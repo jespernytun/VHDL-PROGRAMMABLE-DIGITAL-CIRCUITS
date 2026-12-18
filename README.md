@@ -31,7 +31,8 @@ Requires GHDL (VHDL-2008).
 ```bash
 ./sim.sh                      # Test_Pipeline for 2000 ns
 ```
-The waveform is written to `sim_out/<testbench>.ghw`.
+The waveform is written to `sim_out/<testbench>.ghw`. <br>
+This can be viewed with the open source tool [surfer](https://app.surfer-project.org)
 
 ## Register map
 16 registers of 8 bits each
